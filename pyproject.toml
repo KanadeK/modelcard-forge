@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modelcard-forge"
+version = "0.1.0"
+description = "Generate auditable model cards from experiment evidence."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = { text = "MIT" }
+authors = [{ name = "KanadeK" }]
+dependencies = [
+  "jinja2==3.1.6",
+  "pandas==2.3.3",
+  "pydantic==2.12.5",
+  "typer==0.21.0",
+]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+
+[project.optional-dependencies]
+dev = [
+  "build==1.3.0",
+  "mypy==1.19.1",
+  "pytest==9.0.2",
+  "pytest-cov==7.0.0",
+  "ruff==0.14.10",
+]
+
+[project.scripts]
+modelcard-forge = "modelcard_forge.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelcard_forge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["modelcard_forge"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
