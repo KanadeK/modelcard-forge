@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Auditable Model Card</title><style>body{font-family:system-ui;max-width:900px;margin:auto;padding:2rem}li{margin:.5rem 0}.unknown,.unverified{color:#a33}</style></head>
+<body><h1>Auditable Model Card</h1>
+
+<h2>Evidence status</h2><ul><li class="verified"><strong>verified</strong> — metrics: verified (<code>examples\missing-bias\metrics.json</code>, <code>sha256:812e654268359c1ca15a62f9326233edef54c83d89435ecaa5e065bb5cedced4</code>)</li><li class="verified"><strong>verified</strong> — dataset manifest: verified (<code>examples\missing-bias\dataset_manifest.json</code>, <code>sha256:48fd430e4e6a39730eebe1863b7efd896c8bd8345e9173581eaea6b9a87ccdf8</code>)</li><li class="unknown"><strong>unknown</strong> — confusion matrix: unknown (file not supplied)</li><li class="verified"><strong>verified</strong> — version: verified (<code>examples\missing-bias\version.json</code>, <code>sha256:73111247e39d4c7a8e0a48c0a9574a3a4508d02f4f2de36bbae942f0dca6896f</code>)</li></ul>
+
+<h2>Evaluation results</h2><ul><li class="reported"><strong>reported</strong> — accuracy: 0.81 (<code>examples\missing-bias\metrics.json</code>, <code>sha256:812e654268359c1ca15a62f9326233edef54c83d89435ecaa5e065bb5cedced4</code>)</li><li class="reported"><strong>reported</strong> — f1: 0.77 (<code>examples\missing-bias\metrics.json</code>, <code>sha256:812e654268359c1ca15a62f9326233edef54c83d89435ecaa5e065bb5cedced4</code>)</li></ul>
+
+<h2>Evaluation slices</h2><ul><li class="unverified"><strong>unverified</strong> — Fairness/bias assessment: unverified (no evaluation slices supplied)</li></ul>
+
+<h2>Intended use and scope</h2><ul><li class="reported"><strong>reported</strong> — Dataset scope: Synthetic Incomplete Evaluation; declared purpose: missing-evidence demonstration (<code>examples\missing-bias\dataset_manifest.json</code>, <code>sha256:48fd430e4e6a39730eebe1863b7efd896c8bd8345e9173581eaea6b9a87ccdf8</code>)</li></ul>
+
+<h2>Limitations</h2><ul><li class="limited"><strong>limited</strong> — Reported performance is limited to the supplied evaluation artifacts. (<code>examples\missing-bias\metrics.json</code>, <code>sha256:812e654268359c1ca15a62f9326233edef54c83d89435ecaa5e065bb5cedced4</code>)</li><li class="unknown"><strong>unknown</strong> — Error-type distribution is unknown because no confusion matrix was supplied.</li></ul>
+
+<h2>Risks and review items</h2><ul><li class="unverified"><strong>unverified</strong> — Risk: subgroup performance has not been verified from supplied evidence.</li></ul>
+</body></html>
