@@ -1,0 +1,8 @@
+name: Feature request
+description: Propose an evidence-oriented improvement.
+body:
+  - type: textarea
+    attributes:
+      label: Problem and proposed evidence contract
+    validations:
+      required: true

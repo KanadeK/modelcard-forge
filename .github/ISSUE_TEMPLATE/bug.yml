@@ -1,0 +1,14 @@
+name: Bug report
+description: Report a reproducible defect without private data.
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Include synthetic evidence files and command output; remove secrets.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
