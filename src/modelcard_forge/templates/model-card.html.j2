@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ title }}</title><style>body{font-family:system-ui;max-width:900px;margin:auto;padding:2rem}li{margin:.5rem 0}.unknown,.unverified{color:#a33}</style></head>
+<body><h1>{{ title }}</h1>
+{% for heading, findings in [('Evidence status', evidence), ('Evaluation results', metrics), ('Evaluation slices', slices), ('Intended use and scope', scope), ('Limitations', limitations), ('Risks and review items', risks)] %}
+<h2>{{ heading }}</h2><ul>{% for finding in findings %}<li class="{{ finding.status }}"><strong>{{ finding.status }}</strong> — {{ finding.text }}{% for source in finding.sources %} (<code>{{ source.path }}</code>, <code>sha256:{{ source.sha256 }}</code>){% endfor %}</li>{% endfor %}</ul>
+{% endfor %}</body></html>

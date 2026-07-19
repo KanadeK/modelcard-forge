@@ -1,0 +1,25 @@
+# {{ title }}
+
+## Evidence status
+{% for finding in evidence %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
+
+## Evaluation results
+{% for finding in metrics %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
+
+## Evaluation slices
+{% for finding in slices %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
+
+## Intended use and scope
+{% for finding in scope %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
+
+## Limitations
+{% for finding in limitations %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
+
+## Risks and review items
+{% for finding in risks %}- **{{ finding.status }}** — {{ finding.text }}{% for source in finding.sources %} (`{{ source.path }}`, `sha256:{{ source.sha256 }}`){% endfor %}
+{% endfor %}
