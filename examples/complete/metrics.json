@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.92,
+  "f1": 0.90,
+  "slices": {
+    "region_a": {"accuracy": 0.94},
+    "region_b": {"accuracy": 0.88}
+  }
+}
