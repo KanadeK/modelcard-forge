@@ -16,6 +16,7 @@ jobs:
       - run: python scripts/verify.py
       - run: python scripts/demo.py
       - run: python scripts/package_release.py
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: dist-release/*
+      - name: Create release with GitHub CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist-release/* --verify-tag --generate-notes
