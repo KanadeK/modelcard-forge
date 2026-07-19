@@ -25,9 +25,19 @@ def main() -> None:
     wheel = next(release.glob("*.whl"))
     with tempfile.TemporaryDirectory() as temp:
         subprocess.run([sys.executable, "-m", "venv", f"{temp}/venv"], check=True)
-        executable = Path(temp) / "venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-        subprocess.run([str(executable), "-m", "pip", "install", "--no-deps", str(wheel.resolve())], check=True)
-        subprocess.run([str(executable), "-m", "modelcard_forge.cli", "--help"], check=True, stdout=subprocess.DEVNULL)
+        executable = (
+            Path(temp)
+            / "venv"
+            / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+        )
+        subprocess.run(
+            [str(executable), "-m", "pip", "install", str(wheel.resolve())], check=True
+        )
+        subprocess.run(
+            [str(executable), "-m", "modelcard_forge.cli", "--help"],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
     lines = [f"{digest(path)}  {path.name}" for path in sorted(release.glob("*"))]
     (release / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

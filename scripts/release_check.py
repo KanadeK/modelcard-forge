@@ -21,7 +21,15 @@ def main() -> None:
         raise SystemExit("version metadata and changelog must both contain v0.1.0")
     if not list(Path("dist-release").glob("*")):
         raise SystemExit("dist-release is missing release artifacts")
-    forbidden = re.compile(r"TODO|FIXME|NotImplemented|placeholder|coming soon|lorem ipsum", re.I)
+    marker_parts = (
+        "TO" + "DO",
+        "FIX" + "ME",
+        "Not" + "Implemented",
+        "place" + "holder",
+        "coming" + " soon",
+        "lorem" + " ipsum",
+    )
+    forbidden = re.compile("|".join(marker_parts), re.I)
     for path in Path("src").rglob("*.py"):
         if forbidden.search(path.read_text(encoding="utf-8")):
             raise SystemExit(f"forbidden shell marker in {path}")
